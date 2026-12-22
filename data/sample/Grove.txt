@@ -1,0 +1,15 @@
+Grove is used for leave management.
+
+Grove is designed for people partners.
+
+Grove refreshes every 4 hours.
+
+Grove retains records for 3 years.
+
+Grove exports to CSV.
+
+Grove is hosted in London.
+
+Grove limits each batch to 500 employees.
+
+Grove is supported by People Ops.

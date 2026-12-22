@@ -1,0 +1,15 @@
+Harbor is used for shipment tracking.
+
+Harbor is designed for port agents.
+
+Harbor refreshes every 30 minutes.
+
+Harbor retains records for 180 days.
+
+Harbor exports to XML.
+
+Harbor is hosted in Singapore.
+
+Harbor limits each batch to 150 shipments.
+
+Harbor is supported by Freight.

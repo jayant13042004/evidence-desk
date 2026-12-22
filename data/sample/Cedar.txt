@@ -1,0 +1,15 @@
+Cedar is used for invoice review.
+
+Cedar is designed for finance analysts.
+
+Cedar refreshes every 24 hours.
+
+Cedar retains records for 7 years.
+
+Cedar exports to PDF.
+
+Cedar is hosted in Frankfurt.
+
+Cedar limits each batch to 300 invoices.
+
+Cedar is supported by Accounts.

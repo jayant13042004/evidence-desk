@@ -1,0 +1,15 @@
+Iris is used for image review.
+
+Iris is designed for design leads.
+
+Iris refreshes every 1 hour.
+
+Iris retains records for 60 days.
+
+Iris exports to PNG.
+
+Iris is hosted in Tokyo.
+
+Iris limits each batch to 25 images.
+
+Iris is supported by Creative.

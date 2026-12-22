@@ -1,0 +1,15 @@
+Fjord is used for contract tracking.
+
+Fjord is designed for legal reviewers.
+
+Fjord refreshes every 12 hours.
+
+Fjord retains records for 5 years.
+
+Fjord exports to DOCX.
+
+Fjord is hosted in Oslo.
+
+Fjord limits each batch to 80 contracts.
+
+Fjord is supported by Legal Ops.

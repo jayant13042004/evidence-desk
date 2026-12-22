@@ -1,0 +1,15 @@
+Juniper is used for ticket triage.
+
+Juniper is designed for support agents.
+
+Juniper refreshes every 5 minutes.
+
+Juniper retains records for 120 days.
+
+Juniper exports to JSON.
+
+Juniper is hosted in Mumbai.
+
+Juniper limits each batch to 100 tickets.
+
+Juniper is supported by Customer Care.

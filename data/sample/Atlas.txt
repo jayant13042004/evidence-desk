@@ -1,0 +1,15 @@
+Atlas is used for inventory reconciliation.
+
+Atlas is designed for warehouse leads.
+
+Atlas refreshes every 8 hours.
+
+Atlas retains records for 30 days.
+
+Atlas exports to CSV.
+
+Atlas is hosted in Dublin.
+
+Atlas limits each batch to 200 items.
+
+Atlas is supported by Stock Ops.

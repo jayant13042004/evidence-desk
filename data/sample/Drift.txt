@@ -1,0 +1,15 @@
+Drift is used for route planning.
+
+Drift is designed for dispatchers.
+
+Drift refreshes every 2 hours.
+
+Drift retains records for 45 days.
+
+Drift exports to GPX.
+
+Drift is hosted in Toronto.
+
+Drift limits each batch to 40 stops.
+
+Drift is supported by Logistics.

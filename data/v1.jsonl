@@ -1,0 +1,100 @@
+{"id":1,"question":"What is Atlas used for?","expected_answer":["inventory reconciliation"],"gold_passages":["Atlas.txt#section 1"],"answerable":true}
+{"id":2,"question":"Who is the intended user of Atlas?","expected_answer":["warehouse leads"],"gold_passages":["Atlas.txt#section 2"],"answerable":true}
+{"id":3,"question":"How frequently does Atlas refresh data?","expected_answer":["8 hours"],"gold_passages":["Atlas.txt#section 3"],"answerable":true}
+{"id":4,"question":"How long does Atlas retain records?","expected_answer":["30 days"],"gold_passages":["Atlas.txt#section 4"],"answerable":true}
+{"id":5,"question":"Which export format does Atlas offer?","expected_answer":["CSV"],"gold_passages":["Atlas.txt#section 5"],"answerable":true}
+{"id":6,"question":"Where is Atlas hosted?","expected_answer":["Dublin"],"gold_passages":["Atlas.txt#section 6"],"answerable":true}
+{"id":7,"question":"What is the batch limit for Atlas?","expected_answer":["200 items"],"gold_passages":["Atlas.txt#section 7"],"answerable":true}
+{"id":8,"question":"Which team supports Atlas?","expected_answer":["Stock Ops"],"gold_passages":["Atlas.txt#section 8"],"answerable":true}
+{"id":9,"question":"What is Atlas used for? And for Beacon?","expected_answer":["inventory reconciliation","incident paging"],"gold_passages":["Atlas.txt#section 1","Beacon.txt#section 1"],"answerable":true}
+{"id":10,"question":"How much does Atlas cost?","expected_answer":[],"gold_passages":[],"answerable":false}
+{"id":11,"question":"What is Beacon used for?","expected_answer":["incident paging"],"gold_passages":["Beacon.txt#section 1"],"answerable":true}
+{"id":12,"question":"Who is the intended user of Beacon?","expected_answer":["on-call engineers"],"gold_passages":["Beacon.txt#section 2"],"answerable":true}
+{"id":13,"question":"How frequently does Beacon refresh data?","expected_answer":["15 minutes"],"gold_passages":["Beacon.txt#section 3"],"answerable":true}
+{"id":14,"question":"How long does Beacon retain records?","expected_answer":["90 days"],"gold_passages":["Beacon.txt#section 4"],"answerable":true}
+{"id":15,"question":"Which export format does Beacon offer?","expected_answer":["JSON"],"gold_passages":["Beacon.txt#section 5"],"answerable":true}
+{"id":16,"question":"Where is Beacon hosted?","expected_answer":["Sydney"],"gold_passages":["Beacon.txt#section 6"],"answerable":true}
+{"id":17,"question":"What is the batch limit for Beacon?","expected_answer":["50 alerts"],"gold_passages":["Beacon.txt#section 7"],"answerable":true}
+{"id":18,"question":"Which team supports Beacon?","expected_answer":["Reliability"],"gold_passages":["Beacon.txt#section 8"],"answerable":true}
+{"id":19,"question":"Who is the intended user of Beacon? And for Cedar?","expected_answer":["on-call engineers","finance analysts"],"gold_passages":["Beacon.txt#section 2","Cedar.txt#section 2"],"answerable":true}
+{"id":20,"question":"Does Beacon offer SSO?","expected_answer":[],"gold_passages":[],"answerable":false}
+{"id":21,"question":"What is Cedar used for?","expected_answer":["invoice review"],"gold_passages":["Cedar.txt#section 1"],"answerable":true}
+{"id":22,"question":"Who is the intended user of Cedar?","expected_answer":["finance analysts"],"gold_passages":["Cedar.txt#section 2"],"answerable":true}
+{"id":23,"question":"How frequently does Cedar refresh data?","expected_answer":["24 hours"],"gold_passages":["Cedar.txt#section 3"],"answerable":true}
+{"id":24,"question":"How long does Cedar retain records?","expected_answer":["7 years"],"gold_passages":["Cedar.txt#section 4"],"answerable":true}
+{"id":25,"question":"Which export format does Cedar offer?","expected_answer":["PDF"],"gold_passages":["Cedar.txt#section 5"],"answerable":true}
+{"id":26,"question":"Where is Cedar hosted?","expected_answer":["Frankfurt"],"gold_passages":["Cedar.txt#section 6"],"answerable":true}
+{"id":27,"question":"What is the batch limit for Cedar?","expected_answer":["300 invoices"],"gold_passages":["Cedar.txt#section 7"],"answerable":true}
+{"id":28,"question":"Which team supports Cedar?","expected_answer":["Accounts"],"gold_passages":["Cedar.txt#section 8"],"answerable":true}
+{"id":29,"question":"How frequently does Cedar refresh data? And for Drift?","expected_answer":["24 hours","2 hours"],"gold_passages":["Cedar.txt#section 3","Drift.txt#section 3"],"answerable":true}
+{"id":30,"question":"Which year was Cedar launched?","expected_answer":[],"gold_passages":[],"answerable":false}
+{"id":31,"question":"What is Drift used for?","expected_answer":["route planning"],"gold_passages":["Drift.txt#section 1"],"answerable":true}
+{"id":32,"question":"Who is the intended user of Drift?","expected_answer":["dispatchers"],"gold_passages":["Drift.txt#section 2"],"answerable":true}
+{"id":33,"question":"How frequently does Drift refresh data?","expected_answer":["2 hours"],"gold_passages":["Drift.txt#section 3"],"answerable":true}
+{"id":34,"question":"How long does Drift retain records?","expected_answer":["45 days"],"gold_passages":["Drift.txt#section 4"],"answerable":true}
+{"id":35,"question":"Which export format does Drift offer?","expected_answer":["GPX"],"gold_passages":["Drift.txt#section 5"],"answerable":true}
+{"id":36,"question":"Where is Drift hosted?","expected_answer":["Toronto"],"gold_passages":["Drift.txt#section 6"],"answerable":true}
+{"id":37,"question":"What is the batch limit for Drift?","expected_answer":["40 stops"],"gold_passages":["Drift.txt#section 7"],"answerable":true}
+{"id":38,"question":"Which team supports Drift?","expected_answer":["Logistics"],"gold_passages":["Drift.txt#section 8"],"answerable":true}
+{"id":39,"question":"How long does Drift retain records? And for Ember?","expected_answer":["45 days","2 years"],"gold_passages":["Drift.txt#section 4","Ember.txt#section 4"],"answerable":true}
+{"id":40,"question":"Can Drift run offline?","expected_answer":[],"gold_passages":[],"answerable":false}
+{"id":41,"question":"What is Ember used for?","expected_answer":["energy reporting"],"gold_passages":["Ember.txt#section 1"],"answerable":true}
+{"id":42,"question":"Who is the intended user of Ember?","expected_answer":["facilities managers"],"gold_passages":["Ember.txt#section 2"],"answerable":true}
+{"id":43,"question":"How frequently does Ember refresh data?","expected_answer":["6 hours"],"gold_passages":["Ember.txt#section 3"],"answerable":true}
+{"id":44,"question":"How long does Ember retain records?","expected_answer":["2 years"],"gold_passages":["Ember.txt#section 4"],"answerable":true}
+{"id":45,"question":"Which export format does Ember offer?","expected_answer":["XLSX"],"gold_passages":["Ember.txt#section 5"],"answerable":true}
+{"id":46,"question":"Where is Ember hosted?","expected_answer":["Paris"],"gold_passages":["Ember.txt#section 6"],"answerable":true}
+{"id":47,"question":"What is the batch limit for Ember?","expected_answer":["75 meters"],"gold_passages":["Ember.txt#section 7"],"answerable":true}
+{"id":48,"question":"Which team supports Ember?","expected_answer":["Facilities"],"gold_passages":["Ember.txt#section 8"],"answerable":true}
+{"id":49,"question":"Which export format does Ember offer? And for Fjord?","expected_answer":["XLSX","DOCX"],"gold_passages":["Ember.txt#section 5","Fjord.txt#section 5"],"answerable":true}
+{"id":50,"question":"Is Ember available in Hindi?","expected_answer":[],"gold_passages":[],"answerable":false}
+{"id":51,"question":"What is Fjord used for?","expected_answer":["contract tracking"],"gold_passages":["Fjord.txt#section 1"],"answerable":true}
+{"id":52,"question":"Who is the intended user of Fjord?","expected_answer":["legal reviewers"],"gold_passages":["Fjord.txt#section 2"],"answerable":true}
+{"id":53,"question":"How frequently does Fjord refresh data?","expected_answer":["12 hours"],"gold_passages":["Fjord.txt#section 3"],"answerable":true}
+{"id":54,"question":"How long does Fjord retain records?","expected_answer":["5 years"],"gold_passages":["Fjord.txt#section 4"],"answerable":true}
+{"id":55,"question":"Which export format does Fjord offer?","expected_answer":["DOCX"],"gold_passages":["Fjord.txt#section 5"],"answerable":true}
+{"id":56,"question":"Where is Fjord hosted?","expected_answer":["Oslo"],"gold_passages":["Fjord.txt#section 6"],"answerable":true}
+{"id":57,"question":"What is the batch limit for Fjord?","expected_answer":["80 contracts"],"gold_passages":["Fjord.txt#section 7"],"answerable":true}
+{"id":58,"question":"Which team supports Fjord?","expected_answer":["Legal Ops"],"gold_passages":["Fjord.txt#section 8"],"answerable":true}
+{"id":59,"question":"Where is Fjord hosted? And for Grove?","expected_answer":["Oslo","London"],"gold_passages":["Fjord.txt#section 6","Grove.txt#section 6"],"answerable":true}
+{"id":60,"question":"Does Fjord have a mobile app?","expected_answer":[],"gold_passages":[],"answerable":false}
+{"id":61,"question":"What is Grove used for?","expected_answer":["leave management"],"gold_passages":["Grove.txt#section 1"],"answerable":true}
+{"id":62,"question":"Who is the intended user of Grove?","expected_answer":["people partners"],"gold_passages":["Grove.txt#section 2"],"answerable":true}
+{"id":63,"question":"How frequently does Grove refresh data?","expected_answer":["4 hours"],"gold_passages":["Grove.txt#section 3"],"answerable":true}
+{"id":64,"question":"How long does Grove retain records?","expected_answer":["3 years"],"gold_passages":["Grove.txt#section 4"],"answerable":true}
+{"id":65,"question":"Which export format does Grove offer?","expected_answer":["CSV"],"gold_passages":["Grove.txt#section 5"],"answerable":true}
+{"id":66,"question":"Where is Grove hosted?","expected_answer":["London"],"gold_passages":["Grove.txt#section 6"],"answerable":true}
+{"id":67,"question":"What is the batch limit for Grove?","expected_answer":["500 employees"],"gold_passages":["Grove.txt#section 7"],"answerable":true}
+{"id":68,"question":"Which team supports Grove?","expected_answer":["People Ops"],"gold_passages":["Grove.txt#section 8"],"answerable":true}
+{"id":69,"question":"What is the batch limit for Grove? And for Harbor?","expected_answer":["500 employees","150 shipments"],"gold_passages":["Grove.txt#section 7","Harbor.txt#section 7"],"answerable":true}
+{"id":70,"question":"What uptime does Grove guarantee?","expected_answer":[],"gold_passages":[],"answerable":false}
+{"id":71,"question":"What is Harbor used for?","expected_answer":["shipment tracking"],"gold_passages":["Harbor.txt#section 1"],"answerable":true}
+{"id":72,"question":"Who is the intended user of Harbor?","expected_answer":["port agents"],"gold_passages":["Harbor.txt#section 2"],"answerable":true}
+{"id":73,"question":"How frequently does Harbor refresh data?","expected_answer":["30 minutes"],"gold_passages":["Harbor.txt#section 3"],"answerable":true}
+{"id":74,"question":"How long does Harbor retain records?","expected_answer":["180 days"],"gold_passages":["Harbor.txt#section 4"],"answerable":true}
+{"id":75,"question":"Which export format does Harbor offer?","expected_answer":["XML"],"gold_passages":["Harbor.txt#section 5"],"answerable":true}
+{"id":76,"question":"Where is Harbor hosted?","expected_answer":["Singapore"],"gold_passages":["Harbor.txt#section 6"],"answerable":true}
+{"id":77,"question":"What is the batch limit for Harbor?","expected_answer":["150 shipments"],"gold_passages":["Harbor.txt#section 7"],"answerable":true}
+{"id":78,"question":"Which team supports Harbor?","expected_answer":["Freight"],"gold_passages":["Harbor.txt#section 8"],"answerable":true}
+{"id":79,"question":"Which team supports Harbor? And for Iris?","expected_answer":["Freight","Creative"],"gold_passages":["Harbor.txt#section 8","Iris.txt#section 8"],"answerable":true}
+{"id":80,"question":"Who founded Harbor?","expected_answer":[],"gold_passages":[],"answerable":false}
+{"id":81,"question":"What is Iris used for?","expected_answer":["image review"],"gold_passages":["Iris.txt#section 1"],"answerable":true}
+{"id":82,"question":"Who is the intended user of Iris?","expected_answer":["design leads"],"gold_passages":["Iris.txt#section 2"],"answerable":true}
+{"id":83,"question":"How frequently does Iris refresh data?","expected_answer":["1 hour"],"gold_passages":["Iris.txt#section 3"],"answerable":true}
+{"id":84,"question":"How long does Iris retain records?","expected_answer":["60 days"],"gold_passages":["Iris.txt#section 4"],"answerable":true}
+{"id":85,"question":"Which export format does Iris offer?","expected_answer":["PNG"],"gold_passages":["Iris.txt#section 5"],"answerable":true}
+{"id":86,"question":"Where is Iris hosted?","expected_answer":["Tokyo"],"gold_passages":["Iris.txt#section 6"],"answerable":true}
+{"id":87,"question":"What is the batch limit for Iris?","expected_answer":["25 images"],"gold_passages":["Iris.txt#section 7"],"answerable":true}
+{"id":88,"question":"Which team supports Iris?","expected_answer":["Creative"],"gold_passages":["Iris.txt#section 8"],"answerable":true}
+{"id":89,"question":"What is Iris used for? And for Juniper?","expected_answer":["image review","ticket triage"],"gold_passages":["Iris.txt#section 1","Juniper.txt#section 1"],"answerable":true}
+{"id":90,"question":"How do I cancel Iris?","expected_answer":[],"gold_passages":[],"answerable":false}
+{"id":91,"question":"What is Juniper used for?","expected_answer":["ticket triage"],"gold_passages":["Juniper.txt#section 1"],"answerable":true}
+{"id":92,"question":"Who is the intended user of Juniper?","expected_answer":["support agents"],"gold_passages":["Juniper.txt#section 2"],"answerable":true}
+{"id":93,"question":"How frequently does Juniper refresh data?","expected_answer":["5 minutes"],"gold_passages":["Juniper.txt#section 3"],"answerable":true}
+{"id":94,"question":"How long does Juniper retain records?","expected_answer":["120 days"],"gold_passages":["Juniper.txt#section 4"],"answerable":true}
+{"id":95,"question":"Which export format does Juniper offer?","expected_answer":["JSON"],"gold_passages":["Juniper.txt#section 5"],"answerable":true}
+{"id":96,"question":"Where is Juniper hosted?","expected_answer":["Mumbai"],"gold_passages":["Juniper.txt#section 6"],"answerable":true}
+{"id":97,"question":"What is the batch limit for Juniper?","expected_answer":["100 tickets"],"gold_passages":["Juniper.txt#section 7"],"answerable":true}
+{"id":98,"question":"Which team supports Juniper?","expected_answer":["Customer Care"],"gold_passages":["Juniper.txt#section 8"],"answerable":true}
+{"id":99,"question":"Who is the intended user of Juniper? And for Atlas?","expected_answer":["support agents","warehouse leads"],"gold_passages":["Juniper.txt#section 2","Atlas.txt#section 2"],"answerable":true}
+{"id":100,"question":"What is the recovery time for Juniper?","expected_answer":[],"gold_passages":[],"answerable":false}

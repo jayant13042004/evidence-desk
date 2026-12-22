@@ -1,0 +1,15 @@
+Ember is used for energy reporting.
+
+Ember is designed for facilities managers.
+
+Ember refreshes every 6 hours.
+
+Ember retains records for 2 years.
+
+Ember exports to XLSX.
+
+Ember is hosted in Paris.
+
+Ember limits each batch to 75 meters.
+
+Ember is supported by Facilities.

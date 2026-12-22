@@ -1,0 +1,15 @@
+Beacon is used for incident paging.
+
+Beacon is designed for on-call engineers.
+
+Beacon refreshes every 15 minutes.
+
+Beacon retains records for 90 days.
+
+Beacon exports to JSON.
+
+Beacon is hosted in Sydney.
+
+Beacon limits each batch to 50 alerts.
+
+Beacon is supported by Reliability.
