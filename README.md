@@ -1,5 +1,7 @@
 # Evidence Desk
 
+[Deployment guide](DEPLOYMENT.md) · Local Docker, private Hugging Face demo, persistent Ubuntu server and troubleshooting
+
 Teams need answers they can trace to the documents they uploaded. Evidence Desk retrieves passages, asks Gemini or Groq to select supporting text and verifies each quote before displaying an extractive answer. You can inspect the evidence and vote on the result.
 
 
