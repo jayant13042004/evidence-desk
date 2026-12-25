@@ -1,6 +1,10 @@
 # Deploy Evidence Desk
 
-Choose the private Space for an occasional portfolio demo. Use the full Compose stack locally for engineering and benchmarking. Rent a server only if you need the complete stack online between sessions. These instructions create a private app. For recruiter access without a shared login, lead with a screen recording and the measured report. A public interactive version needs separate access controls.
+The [public demo](https://jayant13042004.github.io/evidence-desk-explorer/) runs on GitHub Pages. Visitors can search sample passages or local TXT/CSV files and inspect the saved benchmark results. Files and search terms stay in the browser. Pages serves static assets. It cannot run the FastAPI process or protect provider secrets. Use the local full stack for model answers, PDF/DOCX parsing and persistent data. The private hosting options below are optional and unused.
+
+## Update the public demo
+
+Work in demo/ and run `node tests/explorer.mjs` from the main project root. Preview with `python -m http.server 8001 --bind 127.0.0.1 --directory demo`. Check that all public data is synthetic. Copy the reviewed demo files alone to a checkout of [evidence-desk-explorer](https://github.com/jayant13042004/evidence-desk-explorer) and push its main branch. Pages publishes from that repository's root. Never copy the private project root. Verify the live page, examples and benchmark selector after publishing.
 
 ## Why Docker fits this project
 

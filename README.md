@@ -1,6 +1,9 @@
 # Evidence Desk
 
-[Deployment guide](DEPLOYMENT.md) · Local Docker, private Hugging Face demo, persistent Ubuntu server and troubleshooting
+[Try the free browser demo](https://jayant13042004.github.io/evidence-desk-explorer/) · Search local TXT/CSV files and compare recorded rankings for 100 synthetic questions. The demo uses browser BM25. Live model calls, richer document parsing and persistent storage require the local backend.
+
+[Deployment guide](DEPLOYMENT.md) · GitHub Pages, local Docker and optional private hosting
+
 
 Teams need answers they can trace to the documents they uploaded. Evidence Desk retrieves passages, asks Gemini or Groq to select supporting text and verifies each quote before displaying an extractive answer. You can inspect the evidence and vote on the result.
 

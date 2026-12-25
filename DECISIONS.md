@@ -1,4 +1,8 @@
 # Decisions
+
+## Free public demo
+
+GitHub Pages serves a separate public repository of static files. Browser BM25 lets a visitor search a small text collection without uploading it to a service. The benchmark viewer reads the recorded local experiment so reviewers can compare dense, hybrid and reranked results for the same question. There are no provider credentials or server-side model calls in this deployment. This choice avoids a second hosting account and ongoing compute costs. It limits the live demo to text search and recorded evaluation. The private repository retains the full stack.
 A single FastAPI process keeps indexing and evaluation understandable. Compose runs PostgreSQL and Qdrant. SQLite and embedded Qdrant support laptop development.
 
 ## Boundaries and recovery
