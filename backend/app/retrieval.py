@@ -11,6 +11,9 @@ INDEX = "chunks_" + hashlib.sha256(MODEL.encode()).hexdigest()[:12]
 
 @lru_cache
 def encoder():
+    if os.getenv("DESK_CLOUD") == "1":
+        from .compact import Model
+        return Model("encoder")
     from fastembed import TextEmbedding
 
     return TextEmbedding(MODEL, cache_dir=CACHE, threads=3)
@@ -18,6 +21,9 @@ def encoder():
 
 @lru_cache
 def reranker():
+    if os.getenv("DESK_CLOUD") == "1":
+        from .compact import Model
+        return Model("reranker")
     from fastembed.rerank.cross_encoder import TextCrossEncoder
 
     return TextCrossEncoder(RERANK, cache_dir=CACHE, threads=3)

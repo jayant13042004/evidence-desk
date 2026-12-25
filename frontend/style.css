@@ -1,6 +1,11 @@
 * {
   box-sizing: border-box;
 }
+header a {color:white}
+.key {padding:14px;background:#f5f7f6;border-radius:8px;margin:10px 0}
+.key p, aside p {font-size:14px}
+main,aside {min-width:0}
+button:hover:not(:disabled) {filter:brightness(.92)}
 body {
   font: 16px/1.55 system-ui;
   color: #183739;
@@ -109,6 +114,7 @@ blockquote {
     display: block;
   }
   small {
-    display: none;
+    float: none;
+    display: block;
   }
 }

@@ -50,7 +50,7 @@ class Run(Base):
     result = Column(JSON)
 
 
-def connect(url):
-    engine = create_engine(url, pool_pre_ping=True)
+def connect(url, **options):
+    engine = create_engine(url, pool_pre_ping=True, **options)
     Base.metadata.create_all(engine)
     return sessionmaker(engine, expire_on_commit=False)

@@ -28,6 +28,12 @@ def ingest(db, client, workspace, name, data):
     if old:
         return dict(describe(old), duplicate=True)
     parts = chunks(name, data)
+    if db.info.get("cloud") and (
+        len(parts) + db.query(Chunk).count() > 160
+        or db.query(Doc).count() >= 12
+        or any(len(p["text"]) > 8000 for p in parts)
+    ):
+        return dict(name=name,status="invalid",error="Use smaller documents. Limit of 12 files and 160 passages per session.")
     doc = Doc(workspace=workspace, name=name, digest=digest, status="indexing")
     db.add(doc)
     db.flush()

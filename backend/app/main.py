@@ -58,9 +58,18 @@ def index():
     return ret.vectors()
 
 
-def database():
+def database(request: Request):
+    if os.getenv("DESK_CLOUD") == "1":
+        from .visitors import visitor_db
+        with visitor_db(request) as db:
+            yield db
+        return
     with sessions()() as db:
         yield db
+
+
+def vectors(db):
+    return db.info.get("vectors") or index()
 
 
 def require(db, model, i):
@@ -77,6 +86,8 @@ class Collection(BaseModel):
 @app.post("/collections")
 def create(body: Collection, db=Depends(database)):
     with lock:
+        if db.info.get("cloud") and db.query(Workspace).count() >= 8:
+            raise HTTPException(409, "Limit of eight collections per session.")
         if db.query(Workspace).filter_by(name=body.name).first():
             raise HTTPException(409, "Name taken")
         w = Workspace(name=body.name)
@@ -103,7 +114,7 @@ def upload(workspace: str, files: list[UploadFile], db=Depends(database)):
             if len(data) > 5000000:
                 raise ValueError("Limit is 5 MB")
             with lock:
-                out.append(library.ingest(db, index(), workspace, name, data))
+                out.append(library.ingest(db, vectors(db), workspace, name, data))
         except Exception as e:
             db.rollback()
             reason = (
@@ -125,7 +136,7 @@ def documents(workspace: str, db=Depends(database)):
 @app.delete("/documents/{id}")
 def delete(id: str, db=Depends(database)):
     with lock:
-        library.delete(db, index(), require(db, Doc, id))
+        library.delete(db, vectors(db), require(db, Doc, id))
     return {"deleted": id}
 
 
@@ -133,24 +144,35 @@ class Query(BaseModel):
     workspace: str
     session: str = Field(min_length=1, max_length=100)
     question: str = Field(min_length=1, max_length=1500, pattern=r"\S")
-    provider: Literal["groq", "gemini"] = "groq"
+    provider: Literal["groq", "gemini", "search"] = "groq"
     mode: Literal["dense", "hybrid", "rerank"] = "hybrid"
     document: str | None = None
 
 
 @app.post("/query")
-def query(body: Query, db=Depends(database)):
+def query(body: Query, request: Request, db=Depends(database)):
     start = time.perf_counter()
     require(db, Workspace, body.workspace)
+    key = None
+    if db.info.get("cloud") and body.provider != "search":
+        key = request.headers.get("x-provider-key", "").strip()
+        if not 15 <= len(key) <= 256 or not key.isascii() or not key.isprintable():
+            raise HTTPException(400, "Enter a valid key for the selected provider.")
+        if (body.provider == "groq") != key.startswith("gsk_"):
+            raise HTTPException(400, "Check the key and provider selection.")
     try:
         with lock:
             rows = ret.search(
-                index(),
+                vectors(db),
                 library.evidence(db, body.workspace, body.document),
                 body.question,
                 body.mode,
             )
-        result = llm.answer(body.question, rows, body.provider)
+        result = llm.answer(body.question, rows, body.provider, key)
+    except llm.httpx.HTTPStatusError as error:
+        if error.response.status_code == 429:
+            raise HTTPException(429,"Provider quota reached. Try again later.") from None
+        raise HTTPException(502,"Provider rejected the request. Check your key and model access.") from None
     except Exception:
         raise HTTPException(
             503, "Check model download, index, provider credentials and quota."
@@ -163,6 +185,9 @@ def query(body: Query, db=Depends(database)):
         result=result,
         created=datetime.now(timezone.utc).isoformat(),
     )
+    if db.info.get("cloud"):
+        for old in db.query(Turn).order_by(Turn.created.desc()).offset(29):
+            db.delete(old)
     db.add(turn)
     db.commit()
     return dict(result, id=turn.id)

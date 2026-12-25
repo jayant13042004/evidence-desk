@@ -3,7 +3,9 @@ import { createRoot } from "react-dom/client";
 import "./style.css";
 const api = import.meta.env.VITE_API_URL || "/api";
 const session = (sessionStorage.session ||= crypto.randomUUID());
-async function request(path, body, method = "POST") {
+const cloud = import.meta.env.VITE_CLOUD === "true";
+const visitor = cloud && (sessionStorage.visitor ||= (crypto.randomUUID()+crypto.randomUUID()).replaceAll("-",""));
+async function request(path, body, method = "POST", key = "") {
   const options =
     body instanceof FormData
       ? { method, body }
@@ -14,9 +16,14 @@ async function request(path, body, method = "POST") {
             headers: { "Content-Type": "application/json" },
           }
         : { method: method === "DELETE" ? method : "GET" };
+  if (cloud) {
+    options.headers = {...options.headers,"X-Visitor":visitor};
+    if(key) options.headers["X-Provider-Key"] = key;
+    options.redirect = "error";
+  }
   const res = await fetch(api + path, options);
   if (!res.ok) {
-    const info = await res.json();
+    const info = await res.json().catch(()=>({detail:"Service is starting. Retry shortly."}));
     throw Error(
       typeof info.detail === "string" ? info.detail : "Check your inputs.",
     );
@@ -24,6 +31,9 @@ async function request(path, body, method = "POST") {
   return res.json();
 }
 function Desk() {
+  const [provider, setProvider] = useState(cloud ? "search" : "groq");
+  const [key, setKey] = useState("");
+  const [example,setExample] = useState("");
   const [spaces, setSpaces] = useState([]),
     [w, select] = useState(""),
     [docs, setDocs] = useState([]),
@@ -45,6 +55,19 @@ function Desk() {
     setDocs(await request("/documents?workspace=" + id));
     setTurns(await request("/history?workspace=" + id + "&session=" + session));
   }
+  async function loadSample(){
+    const data=await fetch("/benchmark/corpus.json").then(r=>r.json());
+    const item=await request("/collections",{name:"Product guides " + (spaces.length+1)});
+    setSpaces([...spaces,item]);
+    select(item.id);
+    const files = new FormData();
+    for(const name of ["Atlas","Beacon"]){
+      files.append("files",new File([data[name].map(x=>x.text).join("\n\n")],name+".txt"));
+    }
+    await request("/documents?workspace="+item.id,files);
+    await refresh(item.id);
+    setExample("What are Atlas and Beacon used for?");
+  }
   useEffect(() => {
     run(async () => {
       const all = await request("/collections");
@@ -65,10 +88,12 @@ function Desk() {
   return (
     <>
       <header>
-        ◈　Evidence Desk <small>Single-user workspace</small>
+        ◈　Evidence Desk <small>{cloud ? <a href="/benchmark/" target="_blank" rel="noreferrer">Explore 100 benchmark cases ↗</a> : "Single-user workspace"}</small>
       </header>
       <fieldset disabled={busy}>
         <aside>
+          {cloud && <><button onClick={()=>run(loadSample)}>Try sample documents</button>
+          <p>Temporary session · Clears after 30 minutes idle or a server restart. Use non-sensitive files.</p></>}
           <h2>Collections</h2>
           <form
             onSubmit={submit(async (data, f) => {
@@ -110,7 +135,7 @@ function Desk() {
                 ))}
               </select>
               <h2>Documents</h2>
-              <p>PDF, DOCX, TXT or CSV · 5 MB each</p>
+              <p>PDF, DOCX, TXT or CSV · 5 MB {cloud ? "per batch · 160 passages per session" : "each"}</p>
               <form
                 onSubmit={submit(async (data, f) => {
                   const items = await request(
@@ -162,13 +187,13 @@ function Desk() {
           <h1>Ask your documents</h1>
           <p role="status">
             {busy
-              ? "Working…"
+              ? "Working… This may take a moment."
               : error ||
                 (!w
-                  ? "Create a collection to begin."
+                  ? cloud ? "Try the sample documents or create a collection to upload your files." : "Create a collection to begin."
                   : !docs.length
                     ? "Add documents to start searching."
-                    : "Your question and passages go to the selected provider.")}
+                    : provider==="search" ? "Search without a key, or select Gemini or Groq for a cited answer." : "Your question and passages go to the selected provider.")}
           </p>
           {w && (
             <form
@@ -178,15 +203,17 @@ function Desk() {
                   workspace: w,
                   session,
                   document: data.get("document") || null,
-                });
+                }, "POST", cloud && provider!=="search" ? key.trim() : "");
                 await refresh(w);
-                f.elements.question.value = "";
+                setExample("");
               })}
             >
               <textarea
                 required
                 maxLength="1500"
                 name="question"
+                value={example}
+                onChange={e=>setExample(e.target.value)}
                 placeholder="Ask a question…"
                 aria-label="Question"
               />
@@ -195,10 +222,17 @@ function Desk() {
                 <option value="dense">Dense</option>
                 <option value="rerank">Hybrid + rerank</option>
               </select>
-              <select name="provider" aria-label="Provider">
+              <select name="provider" aria-label="Provider" value={provider} onChange={e=>{setProvider(e.target.value); setKey("")}}>
+                {cloud && <option value="search">Search only · no key</option>}
                 <option value="groq">Groq</option>
                 <option value="gemini">Gemini</option>
               </select>
+              {cloud && provider!=="search" && <div className="key">
+                <label>Your {provider==="groq"?"Groq":"Gemini"} API key
+                <input type="password" required autoComplete="off" spellCheck={false} maxLength={256} value={key} onChange={e=>setKey(e.target.value)} placeholder="Paste your own key"/></label>
+                <p>The server forwards your key to {provider} for this request. It stays in page memory until you clear it or reload. Your provider quota applies.</p>
+                <button className="light" type="button" onClick={()=>setKey("")}>Clear key</button>
+              </div>}
               <select key={w} name="document" aria-label="Document">
                 <option value="">All documents</option>
                 {docs.map((d) => (
@@ -208,7 +242,7 @@ function Desk() {
                 ))}
               </select>
               <button disabled={!docs.some((x) => x.status === "ready")}>
-                Ask →
+                {provider==="search"?"Find passages →":"Ask →"}
               </button>
             </form>
           )}
@@ -221,7 +255,7 @@ function Desk() {
                   [{c.source}] {c.document} · {c.location}{" "}
                 </strong>
               ))}
-              <details>
+              <details open={r.provider==="search"}>
                 <summary>
                   Evidence ({r.evidence.length}) · {r.provider} · {r.latency_ms}{" "}
                   ms
