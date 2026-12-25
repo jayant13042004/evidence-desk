@@ -1,12 +1,24 @@
 # Evidence Desk
 
-[Try the free browser demo](https://jayant13042004.github.io/evidence-desk-explorer/) · Search local TXT/CSV files and compare recorded rankings for 100 synthetic questions. The demo uses browser BM25. Live model calls, richer document parsing and persistent storage require the local backend.
+Search PDF, DOCX, TXT and CSV files and verify each answer against the original passage. Evidence Desk combines semantic search, keyword ranking and optional cross-encoder reranking. Gemini or Groq selects quotations, and the server checks each quotation against its cited passage before displaying it.
 
-[Deployment guide](DEPLOYMENT.md) · GitHub Pages, local Docker and optional private hosting
+[Live application](https://evidence-desk-jayant.onrender.com/) · [Interactive benchmark](https://jayant13042004.github.io/evidence-desk-explorer/#results) · [Deployment](DEPLOYMENT.md) · [Design decisions](DECISIONS.md)
 
+## Try it without an API key
 
-Teams need answers they can trace to the documents they uploaded. Evidence Desk retrieves passages, asks Gemini or Groq to select supporting text and verifies each quote before displaying an extractive answer. You can inspect the evidence and vote on the result.
+Select **Try sample documents**, ask **Where is Atlas hosted?** and choose **Find passages**. Check Atlas.txt, section 6 for Dublin. Compare the same question across retrieval modes. For generated answers, supply your own provider key and use non-sensitive files. The Render service can take a minute to wake. The standalone benchmark runs in the browser while you wait.
 
+## Retrieval results
+
+| Method | Recall@5 | MRR@5 | Mean retrieval time |
+|---|---:|---:|---:|
+| Dense | 98.33% | 0.9120 | 18.51 ms |
+| Hybrid (dense + BM25) | 96.67% | 0.8619 | 20.37 ms |
+| Hybrid + cross-encoder | 100% | 0.9759 | 172.33 ms |
+
+The [local benchmark](BENCHMARK.md) compares three methods on 100 synthetic questions over 80 passages. Quality averages cover 90 answerable questions. Timing covers all 100 and excludes indexing and generation. Reranking recovered missing evidence at about 9.3 times the mean dense search latency. Answer accuracy and cloud latency require separate tests.
+
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -86,8 +98,8 @@ Invoke-RestMethod -Headers $headers "http://127.0.0.1:8000/evaluations/$($run.ru
 
 ## Deployment and boundaries
 
-Local Compose is the verified deployment. For a protected hosted demo, provision persistent PostgreSQL and Qdrant with TLS, set DATABASE_URL using postgresql+psycopg://, QDRANT_URL and QDRANT_API_KEY, and configure the model and provider variables in .env.example as backend secrets. Use the root Dockerfile on a [Render web service](https://render.com/docs/web-services) with /health, one process and sufficient RAM for both models. Cache downloads on a persistent FASTEMBED_CACHE_PATH if available. Render's [free service limits](https://render.com/docs/free) make disposable disk unsuitable for the local stores. Budget for persistent services before deployment.
+On Render, select **Try sample documents** and **Find passages** for key-free search. Select Gemini or Groq and enter your own key for cited answers. Your key passes through the server over HTTPS for each request and is forwarded to the selected provider. Page memory retains it until cleared, switched or reloaded. Use non-sensitive samples.
 
-Build [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite) from frontend with npm run build and dist. Set VITE_API_URL to the HTTPS backend origin without a trailing slash before build and FRONTEND_ORIGIN on the backend to the exact frontend origin. Protect both origins with an authenticated gateway and restrict direct backend access before allowing external users. Verify health, upload, query, restart, persistence and deletion with synthetic data first. Cloud resources have not been created.
+The free server may take about a minute to wake. Temporary visitor sessions expire after about 30 minutes idle or on restart. Limits include 24 simultaneous sessions, eight collections, 12 documents, 160 passages and 30 saved turns per visitor. Upload up to 5 MB per batch. The public API adds /api to local routes, uses X-Visitor for session access and X-Provider-Key for generation. Evaluation administration stays disabled. The benchmark page displays recorded local results.
 
-The app has no user authentication or ownership model. Collection and session IDs scope queries only. Original binaries are discarded. SQL retains text, turns and feedback, including evidence snapshots after document deletion. Questions and retrieved excerpts go to the chosen provider. History is displayed, not fed back into prompts. PDF pages without text require OCR externally. DOCX headers, layout and image contents are outside scope. CSV needs UTF-8 and a header. Do not expose these parsers to arbitrary public uploads. Ingestion is synchronous. See DECISIONS.md for scaling and recovery.
+Local Compose uses PostgreSQL and Qdrant with persistent volumes. It is designed for one user on loopback. Neither mode provides enterprise accounts. History can retain citations after document deletion. Scanned pages require external OCR. CSV needs UTF-8 with a header. Answers use the current question and retrieved evidence.

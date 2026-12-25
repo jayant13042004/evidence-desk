@@ -10,3 +10,9 @@ dist/
 reports/
 *.log
 .uv-cache/
+/BUILD_GUIDE.md
+/INTERVIEW.md
+/PROGRESS.md
+/enterprise_rag_flagship.md
+/*.docx
+*.bundle

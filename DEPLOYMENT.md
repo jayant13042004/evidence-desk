@@ -1,10 +1,22 @@
 # Deploy Evidence Desk
 
+## Live application
+
+[Evidence Desk](https://evidence-desk-jayant.onrender.com/) runs on one Render Free web service in Singapore.
+
+1. Use [evidence-desk](https://github.com/jayant13042004/evidence-desk) on main. Set PYTHON_VERSION=3.12.10, OPENBLAS_NUM_THREADS=1 and MALLOC_ARENA_MAX=2. Keep provider keys off the service.
+2. Build with sh deploy/build.sh. This compiles the React client with VITE_CLOUD=true, downloads public ONNX models and includes the benchmark explorer.
+3. Start with uvicorn backend.cloud:app --host 0.0.0.0 --port $PORT --no-access-log and health path /api/health. Use one worker because each process owns its visitor registry.
+4. Verify the sample flow, upload, citations, feedback, deletion and session isolation. Render Free can sleep. Temporary SQLite and embedded Qdrant data expire on restart or after roughly 30 minutes idle. See [free service limits](https://render.com/docs/free).
+5. Main pushes auto-deploy. Use [skip render] for documentation-only commits. For regressions, revert the faulty change and redeploy.
+
+## Separate static explorer
+
 The [public demo](https://jayant13042004.github.io/evidence-desk-explorer/) runs on GitHub Pages. Visitors can search sample passages or local TXT/CSV files and inspect the saved benchmark results. Files and search terms stay in the browser. Pages serves static assets. It cannot run the FastAPI process or protect provider secrets. Use the local full stack for model answers, PDF/DOCX parsing and persistent data. The private hosting options below are optional and unused.
 
 ## Update the public demo
 
-Work in demo/ and run `node tests/explorer.mjs` from the main project root. Preview with `python -m http.server 8001 --bind 127.0.0.1 --directory demo`. Check that all public data is synthetic. Copy the reviewed demo files alone to a checkout of [evidence-desk-explorer](https://github.com/jayant13042004/evidence-desk-explorer) and push its main branch. Pages publishes from that repository's root. Never copy the private project root. Verify the live page, examples and benchmark selector after publishing.
+Work in demo/ and run `node tests/explorer.mjs` from the main project root. Preview with `python -m http.server 8001 --bind 127.0.0.1 --directory demo`. Check that all public data is synthetic. Copy the reviewed demo files alone to a checkout of [evidence-desk-explorer](https://github.com/jayant13042004/evidence-desk-explorer) and push its main branch. Pages publishes from that repository's root. Never copy the entire project root. Verify the live page, examples and benchmark selector after publishing.
 
 ## Why Docker fits this project
 
@@ -123,3 +135,4 @@ ssh -N -L 8080:127.0.0.1:8080 USER@SERVER_IP
 ## Why not split everything across free tiers immediately?
 
 [Vercel Hobby](https://vercel.com/pricing) suits a personal React frontend. [Render Free](https://render.com/pricing) offers 512 MB RAM, which leaves little headroom for the Python runtime, both ONNX models and parsing. [Neon](https://neon.com/docs/introduction/plans) and [Qdrant Cloud](https://qdrant.tech/documentation/cloud/create-cluster/) can replace the local stores. Free Qdrant clusters can suspend after a week of inactivity and be deleted after four weeks. A split deployment also requires an authenticated backend, HTTPS, correct CORS origins and monitoring multiple services. Keep it as a scaling exercise after measuring the workload.
+
