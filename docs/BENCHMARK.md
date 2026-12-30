@@ -4,7 +4,7 @@ All ten product sheets in data/sample were created for this project. The names, 
 
 The 100 JSONL cases pair expected values with file and section references. The source matrix and question templates were reviewed together. corpus() checks each expected string against its section on every run. This is a controlled benchmark with generated labels, without independent human annotation. For a second version, add redacted real documents with permission, have a second reviewer check relevance, and reserve separate development and test sets before tuning.
 
-Run `python -m backend.app.evaluation` from the root. This uses a separate in-memory Qdrant instance, cosine similarity, BAAI/bge-small-en-v1.5 and Xenova/ms-marco-MiniLM-L-6-v2 via FastEmbed. The same 80 passages and question order apply to every method. Look in reports/retrieval.json for every top five and score. The checked-in results are in [v1-results.json](data/v1-results.json).
+Run `python -m backend.app.evaluation` from the root. This uses a separate in-memory Qdrant instance, cosine similarity, BAAI/bge-small-en-v1.5 and Xenova/ms-marco-MiniLM-L-6-v2 via FastEmbed. The same 80 passages and question order apply to every method. Look in reports/retrieval.json for every top five and score. The checked-in results are in [v1-results.json](../data/v1-results.json).
 
 | Method | Recall@5 | Precision@5 | MRR@5 | Mean retrieval ms |
 |---|---:|---:|---:|---:|

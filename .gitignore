@@ -15,4 +15,5 @@ reports/
 /PROGRESS.md
 /enterprise_rag_flagship.md
 /*.docx
+/docs/private/
 *.bundle

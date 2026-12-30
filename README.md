@@ -2,7 +2,7 @@
 
 Search PDF, DOCX, TXT and CSV files and verify each answer against the original passage. Evidence Desk combines semantic search, keyword ranking and optional cross-encoder reranking. Gemini or Groq selects quotations, and the server checks each quotation against its cited passage before displaying it.
 
-[Live application](https://evidence-desk-jayant.onrender.com/) · [Interactive benchmark](https://jayant13042004.github.io/evidence-desk-explorer/#results) · [Deployment](DEPLOYMENT.md) · [Design decisions](DECISIONS.md)
+[Live application](https://evidence-desk-jayant.onrender.com/) · [Interactive benchmark](https://jayant13042004.github.io/evidence-desk-explorer/#results) · [Deployment](docs/DEPLOYMENT.md) · [Design decisions](docs/DECISIONS.md)
 
 ## Try it without an API key
 
@@ -16,7 +16,7 @@ Select **Try sample documents**, ask **Where is Atlas hosted?** and choose **Fin
 | Hybrid (dense + BM25) | 96.67% | 0.8619 | 20.37 ms |
 | Hybrid + cross-encoder | 100% | 0.9759 | 172.33 ms |
 
-The [local benchmark](BENCHMARK.md) compares three methods on 100 synthetic questions over 80 passages. Quality averages cover 90 answerable questions. Timing covers all 100 and excludes indexing and generation. Reranking recovered missing evidence at about 9.3 times the mean dense search latency. Answer accuracy and cloud latency require separate tests.
+The [local benchmark](docs/BENCHMARK.md) compares three methods on 100 synthetic questions over 80 passages. Quality averages cover 90 answerable questions. Timing covers all 100 and excludes indexing and generation. Reranking recovered missing evidence at about 9.3 times the mean dense search latency. Answer accuracy and cloud latency require separate tests.
 
 ## Architecture
 
